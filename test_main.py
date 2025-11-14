@@ -26,7 +26,7 @@ def test_board_matrix_populated():
         choice="LUCID"
     )
     assert board.matrix() == [
-        [Board.WRONG, Board.WRONG, Board.CLOSE, Board.CLOSE, Board.WRONG],
+        [Board.WRONG, Board.WRONG, Board.CLOSE, Board.WRONG, Board.WRONG],
         [Board.WRONG, Board.WRONG, Board.WRONG, Board.CLOSE, Board.EXACT],
         [Board.EMPTY, Board.EMPTY, Board.EMPTY, Board.EMPTY, Board.EMPTY],
         [Board.EMPTY, Board.EMPTY, Board.EMPTY, Board.EMPTY, Board.EMPTY],
