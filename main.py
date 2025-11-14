@@ -38,6 +38,8 @@ class Board:
 
             # Status: initially wrong
             status = [Board.WRONG for _ in word]
+
+            choice_letter_counts = {c: self.choice.count(c) for c in word}
             
             # For every index of word
             for i in range(len(word)):
@@ -51,11 +53,16 @@ class Board:
                         # Right place
                         if i == j:
                             status[i] = Board.EXACT
+                            # choice_letter_counts[word[i]] -= 1
                             break
 
                         # Wrong place
                         else:
-                            status[i] = Board.CLOSE
+                            if choice_letter_counts[word[i]] == 0:
+                                status[i] = Board.WRONG
+                            else:
+                                status[i] = Board.CLOSE
+                                choice_letter_counts[word[i]] -= 1
             
             m[idx] = status
 
