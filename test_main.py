@@ -43,19 +43,15 @@ def test_game_process_input():
 def test_word_check_exact():
     s = "hello"
 
-    word = Word(s)
-    assert word.check(s) == {
-        "score": Board.EXACT * len(s),
-        "status": [Board.EXACT for _ in s]
-    }
+    word = Word(value=s, choice=s)
+    assert word.score == Board.EXACT * len(s)
+    assert word.status == [Board.EXACT for _ in s]
 
 
 def test_word_check_exact_close_wrong():
     s = "coral"
     status = [Board.EXACT, Board.WRONG, Board.WRONG, Board.WRONG, Board.CLOSE]
 
-    word = Word(s)
-    assert word.check("clung") == {
-        "score": sum(status),
-        "status": status
-    }
+    word = Word(value=s, choice="clung")
+    assert word.score == sum(status)
+    assert word.status == status
