@@ -85,7 +85,12 @@ class Game:
     
     def process_input(self, prompt: str="", word: str | None=None):
         """Process user input. Execute every iteration before update()."""
-        # TODO
+        if word is None:
+            self.word = input(prompt).strip().upper()
+        else:
+            self.word = word.strip().upper()
+        
+        return self.word
     
     def update(self):
         """Update program state. Execute every iteration after processing input."""
