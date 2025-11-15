@@ -17,13 +17,15 @@ def test_board_matrix_empty():
 
 
 def test_board_matrix_populated():
+    choice = "lucid"
+
     board = Board(
         height=6, width=5,
+        choice=choice,
         words=[
-            "HELLO",
-            "WORLD"
-        ],
-        choice="LUCID"
+            Word("hello", choice),
+            Word("world", choice)
+        ]
     )
     assert board.matrix() == [
         [Board.WRONG, Board.WRONG, Board.CLOSE, Board.WRONG, Board.WRONG],
