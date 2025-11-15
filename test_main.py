@@ -1,4 +1,4 @@
-from main import Board
+from main import Board, Game
 
 
 def test_board_init():
@@ -33,3 +33,8 @@ def test_board_matrix_populated():
         [Board.EMPTY, Board.EMPTY, Board.EMPTY, Board.EMPTY, Board.EMPTY],
         [Board.EMPTY, Board.EMPTY, Board.EMPTY, Board.EMPTY, Board.EMPTY]
     ]
+
+
+def test_game_process_input():
+    game = Game(Board(height=6, width=5))
+    assert game.process_input("", "   hELLo   ") == "HELLO"
