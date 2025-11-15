@@ -1,6 +1,3 @@
-from typing import Any
-
-
 class Board:
     """
     Model (data): Store program's state.
@@ -68,6 +65,7 @@ class Board:
                                 choice_letter_counts[word[i]] -= 1
             
             m[idx] = status
+            # TODO: m[idx] = Word(word, self.choice).status
 
         return m
 
@@ -117,14 +115,19 @@ class Word:
     Model (data): Store word's value.
 
     Responsibilities:
-    - Compare word with choice, calculate points.
+    - Compare word with choice, store points in status.
     """
 
-    def __init__(self, value: str=""):
+    def __init__(self, value: str, choice: str):
         self.value = value
+        self.status: list[int] = self.check(choice)
+        self.score: int = sum(self.status)
     
-    def check(self, choice: str) -> dict[str, Any]:
+    def check(self, choice: str) -> list[int]:
         """Compare word with choice, store points in status."""
+
+        if choice == "":
+            return []
 
         status: list[int] = [Board.WRONG for _ in self.value]
         choice_letter_counts: dict[str, int] = {c: choice.count(c) for c in self.value}
@@ -153,7 +156,7 @@ class Word:
                             status[i] = Board.CLOSE
                             choice_letter_counts[self.value[i]] -= 1
     
-        return {"score": sum(status), "status": status}
+        return status
 
 
 def main():
