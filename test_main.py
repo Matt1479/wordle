@@ -1,4 +1,4 @@
-from main import Board, Game
+from main import Board, Game, Word
 
 
 def test_board_init():
@@ -37,4 +37,25 @@ def test_board_matrix_populated():
 
 def test_game_process_input():
     game = Game(Board(height=6, width=5))
-    assert game.process_input("", "   hELLo   ") == "HELLO"
+    assert game.process_input("", "   hELLo   ") == "hello"
+
+
+def test_word_check_exact():
+    s = "hello"
+
+    word = Word(s)
+    assert word.check(s) == {
+        "score": Board.EXACT * len(s),
+        "status": [Board.EXACT for _ in s]
+    }
+
+
+def test_word_check_exact_close_wrong():
+    s = "coral"
+    status = [Board.EXACT, Board.WRONG, Board.WRONG, Board.WRONG, Board.CLOSE]
+
+    word = Word(s)
+    assert word.check("clung") == {
+        "score": sum(status),
+        "status": status
+    }
