@@ -69,6 +69,41 @@ class Board:
         return m
 
 
+class Game:
+    """
+    Controller: Manage game loop, board, score.
+
+    Game loop:
+        Step 1: Process input
+        Step 2: Update
+        Step 3: Render
+    """
+
+    def __init__(self, board: Board, word: str=""):
+        self.board = board
+        self.word = word
+    
+    def process_input(self, prompt: str="", word: str | None=None):
+        """Process user input. Execute every iteration before update()."""
+        # TODO
+    
+    def update(self):
+        """Update program state. Execute every iteration after processing input."""
+        # TODO: Calculate score
+
+        # TODO: If correct guess, stop
+
+        # RESET
+        self.word = ""
+
+        # Continue with the loop
+        return True
+    
+    def render(self):
+        """Print program state (board) to the terminal."""
+        # TODO: Print board to the terminal
+
+
 def main():
     ...
 
