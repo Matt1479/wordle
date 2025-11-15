@@ -66,9 +66,7 @@ class Board:
     WRONG = 1
     EMPTY = 0
 
-    def __init__(
-        self, height: int, width: int, words: list[Word] = [], choice: str | None = None
-    ):
+    def __init__(self, height: int, width: int, words: list[Word] = [], choice: str=""):
         self.height = height
         self.width = width
         self.choice = choice
@@ -79,7 +77,7 @@ class Board:
         # Initialize with empty cells
         m = [[Board.EMPTY for _ in range(0, self.width)] for _ in range(0, self.height)]
         
-        if self.choice is None:
+        if self.choice == "":
             return m
 
         # Add words to board
@@ -99,20 +97,20 @@ class Game:
         Step 3: Render
     """
 
-    def __init__(self, board: Board, word: str=""):
+    def __init__(self, board: Board, word: Word | None=None):
         self.board = board
         self.word = word
     
-    def process_input(self, prompt: str="", word: str | None=None):
+    def process_input(self, prompt: str="", word: str | None=None) -> Word:
         """Process user input. Execute every iteration before update()."""
         if word is None:
-            self.word = input(prompt).strip().lower()
+            self.word = Word(input(prompt).strip().lower(), self.board.choice)
         else:
-            self.word = word.strip().lower()
+            self.word = Word(word.strip().lower(), self.board.choice)
         
         return self.word
     
-    def update(self):
+    def update(self) -> bool:
         """Update program state. Execute every iteration after processing input."""
         # TODO: Calculate score
 
