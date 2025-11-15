@@ -1,3 +1,6 @@
+from typing import Any
+
+
 class Board:
     """
     Model (data): Store program's state.
@@ -33,7 +36,7 @@ class Board:
         if self.choice is None:
             return m
 
-        # Add words to board; Compare every `word` with `choice`; Set appropriate status
+        # Add words to board
         for idx, word in enumerate(self.words):
 
             # Status: initially wrong
@@ -86,9 +89,9 @@ class Game:
     def process_input(self, prompt: str="", word: str | None=None):
         """Process user input. Execute every iteration before update()."""
         if word is None:
-            self.word = input(prompt).strip().upper()
+            self.word = input(prompt).strip().lower()
         else:
-            self.word = word.strip().upper()
+            self.word = word.strip().lower()
         
         return self.word
     
@@ -107,6 +110,50 @@ class Game:
     def render(self):
         """Print program state (board) to the terminal."""
         # TODO: Print board to the terminal
+
+
+class Word:
+    """
+    Model (data): Store word's value.
+
+    Responsibilities:
+    - Compare word with choice, calculate points.
+    """
+
+    def __init__(self, value: str=""):
+        self.value = value
+    
+    def check(self, choice: str) -> dict[str, Any]:
+        """Compare word with choice, store points in status."""
+
+        status: list[int] = [Board.WRONG for _ in self.value]
+        choice_letter_counts: dict[str, int] = {c: choice.count(c) for c in self.value}
+        
+        # For every index of word
+        for i in range(0, len(self.value)):
+            
+            # For every index of choice
+            for j in range(0, len(choice)):
+
+                # Right letter
+                if self.value[i] == choice[j]:
+
+                    # Right place
+                    if i == j:
+                        status[i] = Board.EXACT
+                        break
+
+                    # Wrong place
+                    else:
+
+                        if choice_letter_counts[self.value[i]] == 0:
+                            status[i] = Board.WRONG
+
+                        else:
+                            status[i] = Board.CLOSE
+                            choice_letter_counts[self.value[i]] -= 1
+    
+        return {"score": sum(status), "status": status}
 
 
 def main():
