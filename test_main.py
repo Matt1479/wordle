@@ -39,7 +39,12 @@ def test_board_matrix_populated():
 
 def test_game_process_input():
     game = Game(Board(height=6, width=5))
-    assert game.process_input("", "   hELLo   ") == "hello"
+    assert game.process_input("", "   hELLo   ").value == "hello"
+
+
+def test_word_init():
+    word = Word("hello", "world")
+    assert word.value == "hello"
 
 
 def test_word_check_exact():
