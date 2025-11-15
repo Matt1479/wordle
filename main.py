@@ -33,7 +33,7 @@ class Board:
         if self.choice is None:
             return m
 
-        # Compare every `word` with `choice`, set appropriate status
+        # Add words to board; Compare every `word` with `choice`; Set appropriate status
         for idx, word in enumerate(self.words):
 
             # Status: initially wrong
