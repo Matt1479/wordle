@@ -103,6 +103,7 @@ class Game:
     
     def process_input(self, prompt: str="", word: str | None=None) -> Word:
         """Process user input. Execute every iteration before update()."""
+        # TODO: Validate user input (in a loop with a try..catch)
         if word is None:
             self.word = Word(input(prompt).strip().lower(), self.board.choice)
         else:
@@ -112,18 +113,25 @@ class Game:
     
     def update(self) -> bool:
         """Update program state. Execute every iteration after processing input."""
-        # TODO: Calculate score
-
-        # TODO: If correct guess, stop
+        if (
+            self.word is not None
+            and isinstance(self.word, Word)
+        ):
+            self.board.words.append(self.word)
+            
+            # If correct guess, stop
+            if self.word.score == Board.EXACT * len(self.word.value):
+                return False
 
         # RESET
-        self.word = ""
+        self.word = None
 
         # Continue with the loop
         return True
     
     def render(self):
         """Print program state (board) to the terminal."""
+        # TODO: Implement a version that returns a str representation of board/matrix
         # TODO: Print board to the terminal
 
 
