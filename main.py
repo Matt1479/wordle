@@ -1,3 +1,6 @@
+import json
+import os
+
 class Word:
     """
     Model (data): Store word's value.
@@ -66,11 +69,31 @@ class Board:
     WRONG = 1
     EMPTY = 0
 
-    def __init__(self, height: int, width: int, words: list[Word] = [], choice: str=""):
+    def __init__(
+        self,
+        height: int,
+        width: int,
+        words: list[Word] = [],
+        choice: str = "",
+        filename: str = "words.json",
+        word_len: int = 5,
+    ):
         self.height = height
         self.width = width
         self.choice = choice
         self.words = words
+        self.valid_words = self.load(filename, word_len)
+    
+    def load(self, filename: str, word_len: int) -> set[str]:
+        """Load a list of words from a file. Return it as a set."""
+        if not os.path.exists(filename):
+            return set()
+        
+        with open(filename, "r", encoding="utf-8") as f:
+            try:
+                return set(filter(lambda word: len(word) == word_len, json.load(f)))
+            except json.JSONDecodeError:
+                return set()
 
     def matrix(self) -> list[list[int]]:
         """Return a 2D matrix representation of the board."""
