@@ -1,4 +1,7 @@
-from main import Board, Game, Word
+from main import Word, Board, Game
+
+from colorama import init, Fore, Style
+init()
 
 
 def test_board_init():
@@ -84,6 +87,28 @@ def test_game_update_false():
 
     # Do not continue (user did win)
     assert not game.update()
+
+
+def test_game_board_matrix_str():
+    choice = "lucid"
+
+    game = Game(
+        Board(
+            height=2, width=5,
+            choice=choice,
+            words=[
+                Word("world", choice)
+            ]
+        )
+    )
+    assert game.board_matrix_str() == (
+          Fore.RED      + "W" + Style.RESET_ALL
+        + Fore.RED      + "O" + Style.RESET_ALL
+        + Fore.RED      + "R" + Style.RESET_ALL
+        + Fore.YELLOW   + "L" + Style.RESET_ALL
+        + Fore.GREEN    + "D" + Style.RESET_ALL
+        + "\n"
+    )
 
 
 def test_word_init():
