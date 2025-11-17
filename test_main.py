@@ -9,11 +9,13 @@ def test_board_init():
 def test_board_load_valid():
     board = Board(height=6, width=5)
     assert board.valid_words
+    assert board.choice != ""
 
 
 def test_board_load_invalid_filename():
     board = Board(height=6, width=5, filename="invalid.json")
     assert not board.valid_words
+    assert board.choice == ""
 
 
 # def test_board_load_invalid_file_type():
