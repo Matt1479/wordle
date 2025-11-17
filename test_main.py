@@ -6,6 +6,22 @@ def test_board_init():
     assert board.height == 6 and board.width == 5
 
 
+def test_board_load_valid():
+    board = Board(height=6, width=5)
+    assert board.valid_words
+
+
+def test_board_load_invalid_filename():
+    board = Board(height=6, width=5, filename="invalid.json")
+    assert not board.valid_words
+
+
+# def test_board_load_invalid_file_type():
+#     # "invalid.json": a file with an invalid JSON file
+#     board = Board(height=6, width=5, filename="invalid.json")
+#     assert not board.valid_words
+
+
 def test_board_matrix_empty():
     board = Board(height=4, width=3)
     assert board.matrix() == [
