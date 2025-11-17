@@ -42,6 +42,32 @@ def test_game_process_input():
     assert game.process_input("", "   hELLo   ").value == "hello"
 
 
+def test_game_update_true():
+    game = Game(
+        board=Board(
+            height=6, width=5,
+            choice="hello"
+        )
+    )
+    game.process_input("", "world")
+
+    # Do continue (user did not win)
+    assert game.update()
+
+
+def test_game_update_false():
+    game = Game(
+        board=Board(
+            height=6, width=5,
+            choice="hello"
+        )
+    )
+    game.process_input("", "hello")
+
+    # Do not continue (user did win)
+    assert not game.update()
+
+
 def test_word_init():
     word = Word("hello", "world")
     assert word.value == "hello"
