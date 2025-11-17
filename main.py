@@ -223,6 +223,10 @@ class Game:
 
 
 def main():
+    # TODO: Take out (from Game): COLORS, board_matrix_str, render to Renderer
+    # TODO: Implement the TODO in Board
+    # TODO: argparse (custom word_len (sets height (number of tries), width (word_len)))
+    # TODO: README.md
     ...
 
 
