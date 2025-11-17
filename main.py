@@ -2,6 +2,10 @@ import json
 import os
 import random
 
+from colorama import init, Fore, Style
+init()
+
+
 class Word:
     """
     Model (data): Store word's value.
@@ -139,6 +143,12 @@ class Game:
         Step 3: Render
     """
 
+    COLORS: dict[int, str] = {
+        Board.EXACT: Fore.GREEN,
+        Board.CLOSE: Fore.YELLOW,
+        Board.WRONG: Fore.RED
+    }
+
     def __init__(self, board: Board, word: Word | None=None):
         self.board = board
         self.word = word
@@ -186,10 +196,30 @@ class Game:
         # Continue with the loop
         return True
     
+    def board_matrix_str(self):
+        """Return a string representation of Board.matrix()."""
+        m = self.board.matrix()
+        out: str = ""
+
+        for y in range(0, self.board.height):
+            for x in range(0, self.board.width):
+                if m[y][x] in Game.COLORS:
+                    out += (
+                        Game.COLORS[m[y][x]]
+                        + self.board.words[y].value[x].upper()
+                        + Style.RESET_ALL
+                    )
+            try:
+                if x == (len(self.board.words[y].value) - 1):
+                    out += "\n"
+            except IndexError:
+                pass
+
+        return out
+    
     def render(self):
         """Print program state (board) to the terminal."""
-        # TODO: Implement a version that returns a str representation of board/matrix
-        # TODO: Print board to the terminal
+        print(self.board_matrix_str(), end="")
 
 
 def main():
