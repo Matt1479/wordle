@@ -145,11 +145,24 @@ class Game:
     
     def process_input(self, prompt: str="", word: str | None=None) -> Word:
         """Process user input. Execute every iteration before update()."""
-        # TODO: Validate user input (in a loop with a try..catch)
-        # TODO: Make sure word is of correct length
-        # TODO: Make sure word is a valid word
         if word is None:
-            self.word = Word(input(prompt).strip().lower(), self.board.choice)
+            while True:
+                try:
+                    s: str = input(prompt).strip().lower()
+
+                    # Make sure word is of correct length
+                    if len(s) != self.board.word_len:
+                        raise ValueError(f"Incorrect word length. Must be {self.board.word_len}.")
+                    
+                    # Make sure word is a valid word
+                    if s not in self.board.valid_words:
+                        raise ValueError("Not a valid word.")
+                    
+                except ValueError as ve:
+                    print(ve)
+                else:
+                    break
+            self.word = Word(s, self.board.choice)
         else:
             self.word = Word(word.strip().lower(), self.board.choice)
         
