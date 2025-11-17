@@ -86,7 +86,8 @@ class Board:
         self.height = height
         self.width = width
         self.words = words
-        self.valid_words = self.load(filename, word_len)
+        self.word_len = word_len
+        self.valid_words = self.load(filename)
         # TODO: Choice from file or API
         self.choice = choice
     
@@ -102,14 +103,14 @@ class Board:
         else:
             self._choice = choice
     
-    def load(self, filename: str, word_len: int) -> set[str]:
+    def load(self, filename: str) -> set[str]:
         """Load a list of words from a file. Return it as a set."""
         if not os.path.exists(filename):
             return set()
         
         with open(filename, "r", encoding="utf-8") as f:
             try:
-                return set(filter(lambda word: len(word) == word_len, json.load(f)))
+                return set(filter(lambda word: len(word) == self.word_len, json.load(f)))
             except json.JSONDecodeError:
                 return set()
 
