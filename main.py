@@ -87,6 +87,7 @@ class Board:
         self.width = width
         self.words = words
         self.valid_words = self.load(filename, word_len)
+        # TODO: Choice from file or API
         self.choice = choice
     
     # Getter for choice
