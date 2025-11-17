@@ -1,5 +1,6 @@
 import json
 import os
+import random
 
 class Word:
     """
@@ -77,12 +78,28 @@ class Board:
         choice: str = "",
         filename: str = "words.json",
         word_len: int = 5,
+        seed: int | float | str | bytes | bytearray | None = None,
     ):
+        # Seed from current time by default (None)
+        random.seed(seed)
+        
         self.height = height
         self.width = width
-        self.choice = choice
         self.words = words
         self.valid_words = self.load(filename, word_len)
+        self.choice = choice
+    
+    # Getter for choice
+    @property
+    def choice(self):
+        return self._choice
+    
+    @choice.setter
+    def choice(self, choice: str):
+        if choice == "":
+            self._choice = random.choice(list(self.valid_words)) if self.valid_words else ""
+        else:
+            self._choice = choice
     
     def load(self, filename: str, word_len: int) -> set[str]:
         """Load a list of words from a file. Return it as a set."""
