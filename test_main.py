@@ -1,3 +1,6 @@
+import pytest
+import requests
+
 from main import Word, Board, Renderer, Game
 
 from colorama import init, Fore, Style
@@ -9,13 +12,13 @@ def test_board_init():
     assert board.height == 6 and board.width == 5
 
 
-def test_board_load_valid():
+def test_board_load_from_file_valid():
     board = Board(height=6, width=5)
     assert board.valid_words
     assert board.choice != ""
 
 
-def test_board_load_invalid_filename():
+def test_board_load_from_file_invalid_filename():
     board = Board(height=6, width=5, filename="invalid.json")
     assert not board.valid_words
     assert board.choice == ""
@@ -25,6 +28,45 @@ def test_board_load_invalid_filename():
 #     # "invalid.json": a file with an invalid JSON file
 #     board = Board(height=6, width=5, filename="invalid.json")
 #     assert not board.valid_words
+
+
+def test_board_load_from_api_valid(monkeypatch):
+    class MockResponse:
+        def raise_for_status(self):
+            pass
+        def json(self):
+            return ["lucid"]
+
+    monkeypatch.setattr("main.requests.get", lambda url: MockResponse())
+
+    board = Board(height=6, width=5, choice=Board.FROM_API)
+    assert board.choice == "lucid"
+
+
+def test_board_load_from_api_http_error(monkeypatch):
+    class MockResponse:
+        def raise_for_status(self):
+            raise requests.exceptions.HTTPError("Could not fetch data.")
+
+    monkeypatch.setattr("main.requests.get", lambda url: MockResponse())
+
+    with pytest.raises(RuntimeError) as exc:
+        Board(height=6, width=5, choice=Board.FROM_API)
+    
+    assert "Could not fetch data." in str(exc.value)
+
+
+def test_board_load_from_api_empty(monkeypatch):
+    class MockResponse:
+        def raise_for_status(self):
+            pass
+        def json(self):
+            return []
+
+    monkeypatch.setattr("main.requests.get", lambda url: MockResponse())
+
+    with pytest.raises(ValueError):
+        Board(height=6, width=5, choice=Board.FROM_API)
 
 
 def test_board_matrix_empty():
