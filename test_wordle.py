@@ -7,6 +7,36 @@ from colorama import init, Fore, Style
 init()
 
 
+def test_word_init():
+    word = Word("hello", "world")
+    assert word.value == "hello"
+
+
+def test_word_check_exact():
+    s = "hello"
+
+    word = Word(value=s, choice=s)
+    assert word.score == Board.EXACT * len(s)
+    assert word.status == [Board.EXACT for _ in s]
+
+
+def test_word_check_wrong_exact():
+    status = [Board.WRONG, Board.EXACT, Board.WRONG, Board.EXACT, Board.EXACT]
+
+    word = Word(value="tests", choice="beats")
+    assert word.score == sum(status)
+    assert word.status == status
+
+
+def test_word_check_exact_wrong_close():
+    s = "coral"
+    status = [Board.EXACT, Board.WRONG, Board.WRONG, Board.WRONG, Board.CLOSE]
+
+    word = Word(value=s, choice="clung")
+    assert word.score == sum(status)
+    assert word.status == status
+
+
 def test_board_init():
     board = Board(height=6, width=5)
     assert board.height == 6 and board.width == 5
@@ -151,33 +181,3 @@ def test_game_update_false():
 
     # Do not continue (user did win)
     assert not game.update()
-
-
-def test_word_init():
-    word = Word("hello", "world")
-    assert word.value == "hello"
-
-
-def test_word_check_exact():
-    s = "hello"
-
-    word = Word(value=s, choice=s)
-    assert word.score == Board.EXACT * len(s)
-    assert word.status == [Board.EXACT for _ in s]
-
-
-def test_word_check_wrong_exact():
-    status = [Board.WRONG, Board.EXACT, Board.WRONG, Board.EXACT, Board.EXACT]
-
-    word = Word(value="tests", choice="beats")
-    assert word.score == sum(status)
-    assert word.status == status
-
-
-def test_word_check_exact_wrong_close():
-    s = "coral"
-    status = [Board.EXACT, Board.WRONG, Board.WRONG, Board.WRONG, Board.CLOSE]
-
-    word = Word(value=s, choice="clung")
-    assert word.score == sum(status)
-    assert word.status == status
