@@ -133,6 +133,51 @@ class Board:
         return m
 
 
+class Renderer:
+    """
+    View: Display program's state.
+
+    Responsibilities:
+    - Map status constants to colorama.Fore constants with COLORS dictionary
+    - Provide a string representation of current state
+    - Print program state to the terminal
+    """
+
+    COLORS: dict[int, str] = {
+        Board.EXACT: Fore.GREEN,
+        Board.CLOSE: Fore.YELLOW,
+        Board.WRONG: Fore.RED
+    }
+
+    @classmethod
+    def board_matrix_str(cls, board: Board):
+        """Return a string representation of Board.matrix()."""
+        m = board.matrix()
+        out: str = ""
+
+        for y in range(0, board.height):
+            for x in range(0, board.width):
+                if m[y][x] in Renderer.COLORS:
+                    out += (
+                        Renderer.COLORS[m[y][x]]
+                        + board.words[y].value[x].upper()
+                        + Style.RESET_ALL
+                    )
+            try:
+                # If last letter
+                if x == (len(board.words[y].value) - 1):
+                    out += "\n"
+            except IndexError:
+                pass
+
+        return out
+    
+    @classmethod
+    def render(cls, board: Board):
+        """Print program state (board) to the terminal."""
+        print(cls.board_matrix_str(board), end="")
+
+
 class Game:
     """
     Controller: Manage game loop, board, score.
@@ -142,12 +187,6 @@ class Game:
         Step 2: Update
         Step 3: Render
     """
-
-    COLORS: dict[int, str] = {
-        Board.EXACT: Fore.GREEN,
-        Board.CLOSE: Fore.YELLOW,
-        Board.WRONG: Fore.RED
-    }
 
     def __init__(self, board: Board, word: Word | None=None):
         self.board = board
@@ -195,35 +234,9 @@ class Game:
 
         # Continue with the loop
         return True
-    
-    def board_matrix_str(self):
-        """Return a string representation of Board.matrix()."""
-        m = self.board.matrix()
-        out: str = ""
-
-        for y in range(0, self.board.height):
-            for x in range(0, self.board.width):
-                if m[y][x] in Game.COLORS:
-                    out += (
-                        Game.COLORS[m[y][x]]
-                        + self.board.words[y].value[x].upper()
-                        + Style.RESET_ALL
-                    )
-            try:
-                if x == (len(self.board.words[y].value) - 1):
-                    out += "\n"
-            except IndexError:
-                pass
-
-        return out
-    
-    def render(self):
-        """Print program state (board) to the terminal."""
-        print(self.board_matrix_str(), end="")
 
 
 def main():
-    # TODO: Take out (from Game): COLORS, board_matrix_str, render to Renderer
     # TODO: Implement the TODO in Board
     # TODO: argparse (custom word_len (sets height (number of tries), width (word_len)))
     # TODO: README.md
