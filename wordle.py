@@ -24,37 +24,33 @@ class Word:
     
     def check(self, choice: str) -> list[int]:
         """Compare word with choice, store points in status."""
-        # TODO: Fix status bug
-
         if choice == "":
             return []
 
+        # Initialize all as WRONG
         status: list[int] = [Board.WRONG for _ in self.value]
-        choice_letter_counts: dict[str, int] = {c: choice.count(c) for c in self.value}
-        
-        # For every index of word
+
+        # Create a frequency map of the target word (choice)
+        choice_counts: dict[str, int] = {c: choice.count(c) for c in choice}
+
+        # Pass 1: Handle EXACT matches
         for i in range(0, len(self.value)):
-            
-            # For every index of choice
-            for j in range(0, len(choice)):
+            if self.value[i] == choice[i]:
+                status[i] = Board.EXACT
+                choice_counts[self.value[i]] -= 1
+        
+        # Pass 2: Handle CLOSE matches
+        for i in range(0, len(self.value)):
+            # If already marked as EXACT, skip it
+            if status[i] == Board.EXACT:
+                continue
 
-                # Right letter
-                if self.value[i] == choice[j]:
+            letter = self.value[i]
 
-                    # Right place
-                    if i == j:
-                        status[i] = Board.EXACT
-                        break
-
-                    # Wrong place
-                    else:
-
-                        if choice_letter_counts[self.value[i]] == 0:
-                            status[i] = Board.WRONG
-
-                        else:
-                            status[i] = Board.CLOSE
-                            choice_letter_counts[self.value[i]] -= 1
+            # If the letter exists in the choice and we haven't used up all instances of it
+            if choice_counts.get(letter, 0) > 0:
+                status[i] = Board.CLOSE
+                choice_counts[letter] -= 1
     
         return status
 
@@ -278,8 +274,7 @@ def main():
         Board(
             height=args.number+1,
             width=args.number,
-            word_len=args.number,
-            choice="beats"
+            word_len=args.number
         )
     )
 
