@@ -294,8 +294,6 @@ def main():
     else:
         print("The target word was:", game.board.choice)
 
-    # TODO: README.md
-
     # Success
     sys.exit(0)
 
