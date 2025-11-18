@@ -1,6 +1,8 @@
 import json
 import os
 import random
+import requests
+import sys
 
 from colorama import init, Fore, Style
 init()
@@ -74,12 +76,15 @@ class Board:
     WRONG = 1
     EMPTY = 0
 
+    FROM_FILE = "FROM_FILE"
+    FROM_API = "FROM_API"
+
     def __init__(
         self,
         height: int,
         width: int,
         words: list[Word] = [],
-        choice: str = "",
+        choice: str = FROM_FILE,
         filename: str = "words.json",
         word_len: int = 5,
         seed: int | float | str | bytes | bytearray | None = None,
@@ -92,7 +97,6 @@ class Board:
         self.words = words
         self.word_len = word_len
         self.valid_words = self.load(filename)
-        # TODO: Choice from file or API
         self.choice = choice
     
     # Getter for choice
@@ -102,8 +106,22 @@ class Board:
     
     @choice.setter
     def choice(self, choice: str):
-        if choice == "":
+        if choice == Board.FROM_FILE:
             self._choice = random.choice(list(self.valid_words)) if self.valid_words else ""
+        elif choice == Board.FROM_API:
+            try:
+                response = requests.get(
+                    "https://random-word-api.herokuapp.com/word?length=" + str(self.word_len)
+                )
+                response.raise_for_status()
+            except requests.exceptions.HTTPError as http_err:
+                raise RuntimeError(f"Could not fetch word from API: {http_err}.")
+            else:
+                # Success (most likely!)
+                try:
+                    self._choice = response.json()[0]
+                except IndexError:
+                    raise ValueError("No data returned from API.")
         else:
             self._choice = choice
     
@@ -237,10 +255,11 @@ class Game:
 
 
 def main():
-    # TODO: Implement the TODO in Board
     # TODO: argparse (custom word_len (sets height (number of tries), width (word_len)))
     # TODO: README.md
-    ...
+
+    # Success
+    sys.exit(0)
 
 
 if __name__ == "__main__":
