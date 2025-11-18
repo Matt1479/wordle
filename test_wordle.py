@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from main import Word, Board, Renderer, Game
+from wordle import Word, Board, Renderer, Game
 
 from colorama import init, Fore, Style
 init()

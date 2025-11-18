@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 import random
@@ -23,6 +24,7 @@ class Word:
     
     def check(self, choice: str) -> list[int]:
         """Compare word with choice, store points in status."""
+        # TODO: Fix status bug
 
         if choice == "":
             return []
@@ -208,7 +210,8 @@ class Game:
 
     def __init__(self, board: Board, word: Word | None=None):
         self.board = board
-        self.word = word
+        self.current_word = word
+        self.won = False
     
     def process_input(self, prompt: str="", word: str | None=None) -> Word:
         """Process user input. Execute every iteration before update()."""
@@ -229,33 +232,73 @@ class Game:
                     print(ve)
                 else:
                     break
-            self.word = Word(s, self.board.choice)
+            self.current_word = Word(s, self.board.choice)
         else:
-            self.word = Word(word.strip().lower(), self.board.choice)
+            self.current_word = Word(word.strip().lower(), self.board.choice)
         
-        return self.word
+        return self.current_word
     
     def update(self) -> bool:
         """Update program state. Execute every iteration after processing input."""
         if (
-            self.word is not None
-            and isinstance(self.word, Word)
+            self.current_word is not None
+            and isinstance(self.current_word, Word)
         ):
-            self.board.words.append(self.word)
+            self.board.words.append(self.current_word)
             
             # If correct guess, stop
-            if self.word.score == Board.EXACT * len(self.word.value):
+            if self.current_word.score == Board.EXACT * len(self.current_word.value):
+                self.won = True
                 return False
 
         # RESET
-        self.word = None
+        self.current_word = None
 
         # Continue with the loop
         return True
 
 
 def main():
-    # TODO: argparse (custom word_len (sets height (number of tries), width (word_len)))
+    # Initialize argparse.ArgumentParser
+    parser = argparse.ArgumentParser(
+        prog="wordle",
+        description="Guess a 5-letter word within 6 tries (default)."
+    )
+
+    # Add an argument: n/number (word_len)
+    parser.add_argument(
+        "-n", "--number", default=5, help="Number of letters in a word.", type=int,
+    )
+
+    # Get command-line args
+    args = parser.parse_args()
+
+    # Initialize Game and Board
+    game = Game(
+        Board(
+            height=args.number+1,
+            width=args.number,
+            word_len=args.number,
+            choice="beats"
+        )
+    )
+
+    # Start the game
+    for _ in range(game.board.word_len+1):
+
+        game.process_input("What's your guess? ")
+
+        if not game.update():
+            Renderer.render(game.board)
+            break
+
+        Renderer.render(game.board)
+    
+    if game.won:
+        print("You guessed right!")
+    else:
+        print("The target word was:", game.board.choice)
+
     # TODO: README.md
 
     # Success
