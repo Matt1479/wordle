@@ -51,8 +51,7 @@ options:
 
 This is the plan I followed to develop this program.
 
-0. Set up main classes:
-
+1. Set up main classes:
     - [x] `Board` (Model): Store program's state
         - Properties:
             - Instance variables:
@@ -69,7 +68,6 @@ This is the plan I followed to develop this program.
         - Methods:
             - `load()`
             - `matrix()` -> 2D `matrix` of words in board
-
     - [x] `Game` (Controller): Main controller; Manage game loop, Player (not implemented), Board, and `score`
         - Properties:
             - `board`
@@ -77,39 +75,28 @@ This is the plan I followed to develop this program.
             - `current_word`
             - `won`
         - Methods: `process_input()`, `update()`, `render()` (moved to Renderer)
-
-1. Set up other classes:
-
+2. Set up other classes:
     - [x] `Word` (Model):
         - Properties:
             - `value`
             - `status`
             - `score`
         - Methods: `check()`
-
     - `Player` (Controller): Process input, store current input; Part of Game at first - not implemented
         - Properties: `current_word`
         - Methods: `process_input()`
-
     - [x] `Renderer` (View): Display program's state; Part of Game at first
         - Properties:
             - Class variables:
                 - `COLORS`
         - Methods: `board_matrix_str()`, `render()`
-
-2. Parse command-line arguments.
-
-3. Initialize classes.
-
-4. Start the game loop - runs `word_len + 1` times:
-
-    0. Process Input: Type a word, press enter.
-
-    1. Update: Make decisions based on user input; Check word - compare current_word with choice (target word), assign status points and calculate score; If `current_word.score == EXACT * len(current_word)` then the user wins.
-
-    2. Render board; Color (green, yellow, red) letters based on status.
-
-5. Display the game's result.
+3. Parse command-line arguments.
+4. Initialize classes.
+5. Start the game loop - runs `word_len + 1` times:
+    1. Process Input: Type a word, press enter.
+    2. Update: Make decisions based on user input; Check word - compare current_word with choice (target word), assign status points and calculate score; If `current_word.score == EXACT * len(current_word)` then the user wins.
+    3. Render board; Color (green, yellow, red) letters based on status.
+6. Display the game's result.
 
 ## File Structure
 
