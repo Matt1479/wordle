@@ -37,7 +37,7 @@ def test_board_load_from_api_valid(monkeypatch):
         def json(self):
             return ["lucid"]
 
-    monkeypatch.setattr("main.requests.get", lambda url: MockResponse())
+    monkeypatch.setattr("wordle.requests.get", lambda url: MockResponse())
 
     board = Board(height=6, width=5, choice=Board.FROM_API)
     assert board.choice == "lucid"
@@ -48,7 +48,7 @@ def test_board_load_from_api_http_error(monkeypatch):
         def raise_for_status(self):
             raise requests.exceptions.HTTPError("Could not fetch data.")
 
-    monkeypatch.setattr("main.requests.get", lambda url: MockResponse())
+    monkeypatch.setattr("wordle.requests.get", lambda url: MockResponse())
 
     with pytest.raises(RuntimeError) as exc:
         Board(height=6, width=5, choice=Board.FROM_API)
@@ -63,7 +63,7 @@ def test_board_load_from_api_empty(monkeypatch):
         def json(self):
             return []
 
-    monkeypatch.setattr("main.requests.get", lambda url: MockResponse())
+    monkeypatch.setattr("wordle.requests.get", lambda url: MockResponse())
 
     with pytest.raises(ValueError):
         Board(height=6, width=5, choice=Board.FROM_API)
