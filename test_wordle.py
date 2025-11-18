@@ -166,7 +166,15 @@ def test_word_check_exact():
     assert word.status == [Board.EXACT for _ in s]
 
 
-def test_word_check_exact_close_wrong():
+def test_word_check_wrong_exact():
+    status = [Board.WRONG, Board.EXACT, Board.WRONG, Board.EXACT, Board.EXACT]
+
+    word = Word(value="tests", choice="beats")
+    assert word.score == sum(status)
+    assert word.status == status
+
+
+def test_word_check_exact_wrong_close():
     s = "coral"
     status = [Board.EXACT, Board.WRONG, Board.WRONG, Board.WRONG, Board.CLOSE]
 
